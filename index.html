@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft Calendar — neumorphic week calendar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="Soft neumorphic calendar moulded from the same pale surface: an embossed day number, a pressed-in week track with a raised puck that slides between days and small glowing event lights; the track deepens into the whole month and folds back."></canvas>
+<div id="ef" hidden>
+<form id="ef-form" autocomplete="off" novalidate>
+<h2>New event</h2>
+<label>Title<input name="title" maxlength="28"></label>
+<label>Time<input name="time" type="text" inputmode="numeric" maxlength="5" placeholder="18:30"></label>
+<label>Place<input name="place" maxlength="18" placeholder="Home"></label>
+<div class="btns"><button type="button" id="ef-cancel">Cancel</button><button type="submit">Add</button></div>
+</form>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

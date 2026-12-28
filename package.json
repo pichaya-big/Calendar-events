@@ -1,0 +1,16 @@
+{
+  "name": "soft-calendar-week-puck",
+  "private": true,
+  "description": "A soft neumorphic calendar with a sliding day puck, drawn on one canvas.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}
