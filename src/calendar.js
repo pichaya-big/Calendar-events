@@ -3,6 +3,8 @@
 // The page owns the canvas size and fit, storage and forms; this file owns the drawing and the timeline.
 export function createCalendar(cv,opts={}){
 const REC=!!opts.rec,W=1080,H=1350,D=REC?1:Math.min(devicePixelRatio||1,1.5),LOOP=10,TAU=Math.PI*2;
+// colours: the defaults are the Soft Calendar look; opts.theme overrides any of them
+const TH=Object.assign({surface:'#e4e7ec',ink:'#49505c',muted:'#8f97a5',faint:'#b3b9c4',accent:'#ff7440'},opts.theme||{});
 cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';const X=cv.getContext('2d');
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,ss=k=>{k=clamp(k);return k*k*k*(k*(k*6-15)+10)};
 const ex=k=>{k=clamp(k);return k>=1?1:1-Math.pow(2,-10*k)},eio=k=>{k=clamp(k);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
@@ -12,7 +14,7 @@ function icon(n,x,y,s,col,lw=1.8){X.save();X.translate(x-s/2,y-s/2);X.scale(s/24
 function path(x,y,w,h,r){X.beginPath();X.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)))}
 function txt(s,x,y,f,c,al='left',ls=0){X.font=f;X.fillStyle=c;X.textAlign=al;X.textBaseline='alphabetic';const v=ls+'px';if(X.letterSpacing!==v)X.letterSpacing=v;X.fillText(s,x,y)}
 function tw(s,f,ls=0){X.font=f;const v=ls+'px';if(X.letterSpacing!==v)X.letterSpacing=v;return X.measureText(s).width}
-const BGC='#e4e7ec',DK='rgba(148,158,178,.62)',LT='rgba(255,255,255,.95)',INK='#49505c',MUT='#8f97a5',FNT='#b3b9c4',ACC='#ff7440';
+const BGC=TH.surface,DK='rgba(148,158,178,.62)',LT='rgba(255,255,255,.95)',INK=TH.ink,MUT=TH.muted,FNT=TH.faint,ACC=TH.accent;
 // ---- neumorphic primitives ----
 function raised(x,y,w,h,r,d,press=0){const dd=d*(1-press*.85);X.save();path(x,y,w,h,r);X.fillStyle=BGC;
   X.shadowColor=LT;X.shadowBlur=dd*2;X.shadowOffsetX=-dd;X.shadowOffsetY=-dd;X.fill();X.shadowColor=DK;X.shadowOffsetX=dd;X.shadowOffsetY=dd;X.fill();X.restore();
@@ -20,7 +22,7 @@ function raised(x,y,w,h,r,d,press=0){const dd=d*(1-press*.85);X.save();path(x,y,
   path(x+.5,y+.5,w-1,h-1,r);const b=X.createLinearGradient(x,y,x+w,y+h);b.addColorStop(0,'rgba(255,255,255,.9)');b.addColorStop(1,'rgba(255,255,255,0)');X.strokeStyle=b;X.lineWidth=1;X.stroke();X.restore()}
 function inset(x,y,w,h,r,d){X.save();path(x,y,w,h,r);X.fillStyle='#dfe2e8';X.fill();X.clip();
   X.beginPath();X.rect(x-200,y-200,w+400,h+400);X.roundRect(x,y,w,h,Math.min(r,w/2,h/2));
-  X.fillStyle='#e4e7ec';X.shadowColor='rgba(140,150,170,.6)';X.shadowBlur=d*2;X.shadowOffsetX=d*.9;X.shadowOffsetY=d*.9;X.fill('evenodd');
+  X.fillStyle=BGC;X.shadowColor='rgba(140,150,170,.6)';X.shadowBlur=d*2;X.shadowOffsetX=d*.9;X.shadowOffsetY=d*.9;X.fill('evenodd');
   X.shadowColor='rgba(255,255,255,.95)';X.shadowOffsetX=-d*.8;X.shadowOffsetY=-d*.8;X.fill('evenodd');X.restore();
   X.save();path(x+.5,y+.5,w-1,h-1,r);const b=X.createLinearGradient(x,y,x+w,y+h);b.addColorStop(0,'rgba(160,168,184,.25)');b.addColorStop(1,'rgba(255,255,255,.9)');X.strokeStyle=b;X.lineWidth=1;X.stroke();X.restore()}
 // ---- data ----

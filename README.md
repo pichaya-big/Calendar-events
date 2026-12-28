@@ -33,6 +33,18 @@ The 1080 × 1350 canvas is scaled to fit the window and centred.
 
 Events added with the + button are saved in the browser's localStorage (key `soft-calendar-events`), so they stay on that browser and device. There is no backend; editing or deleting events is not built yet.
 
+## Using the calendar in code
+
+`src/calendar.js` exports `createCalendar(canvas, options)`:
+
+- `rec`: render mode, no listeners and no loop
+- `events`: events to show, keyed `"year-month-day"` with month 0 to 11, each `[time, title, place]`
+- `onEventsChange(events)`: called after an event is added
+- `onAddRequest({ y, mo, d })`: called when the + button is pressed; open your own form and call `addEvent`
+- `theme`: any of `surface`, `ink`, `muted`, `faint`, `accent` (colours)
+
+It returns `frame(ms)`, `ready()`, `start()`, `addEvent(y, mo, d, event)`, `selected()` and `destroy()`. See `src/main.js` for the page that uses it.
+
 ## Licence
 
 The code is MIT (see `LICENSE`). The Geist fonts in `public/assets/` are under the SIL Open Font License 1.1 (see `public/assets/OFL-Geist.txt`).
