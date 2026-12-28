@@ -5,9 +5,23 @@
   "license": "MIT",
   "version": "1.0.0",
   "type": "module",
+  "main": "./dist-lib/soft-calendar.js",
+  "module": "./dist-lib/soft-calendar.js",
+  "types": "./types/soft-calendar.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/soft-calendar.d.ts",
+      "import": "./dist-lib/soft-calendar.js"
+    }
+  },
+  "files": [
+    "dist-lib",
+    "types"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:lib": "vite build --config vite.lib.config.js",
     "preview": "vite preview"
   },
   "devDependencies": {
