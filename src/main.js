@@ -14,7 +14,13 @@ function saveEvents(events){if(REC)return;try{localStorage.setItem(STORE,JSON.st
 // ---- the "New event" form ----
 const EF=document.getElementById('ef'),EFF=document.getElementById('ef-form');
 let FORM_DAY=null; // the day the open form adds to: {y, mo, d}
-function openForm(day){FORM_DAY=day;EF.hidden=false;EFF.reset();EFF.elements.title.focus()}
+// time stepper: hour ±1, minute ±5, wrapping; the hidden field "time" holds HH:MM for the form
+let TIME={h:12,m:0};
+const pad2=n=>String(n).padStart(2,'0');
+function showTime(){document.getElementById('tp-h').textContent=pad2(TIME.h);document.getElementById('tp-m').textContent=pad2(TIME.m);EFF.elements.time.value=pad2(TIME.h)+':'+pad2(TIME.m)}
+EF.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const[k,v]=b.dataset.step.split(':');const n=+v;
+  if(k==='h')TIME.h=(TIME.h+n+24)%24;else TIME.m=(TIME.m+n+60)%60;showTime()});
+function openForm(day){FORM_DAY=day;EF.hidden=false;EFF.reset();TIME={h:12,m:0};showTime();EFF.elements.title.focus()}
 function closeForm(){EF.hidden=true;FORM_DAY=null}
 EFF.addEventListener('submit',e=>{e.preventDefault();const f=EFF.elements,title=f.title.value.trim();if(!title||FORM_DAY===null){f.title.focus();return}
   const m=/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(f.time.value.trim()),time=m?m[1].padStart(2,'0')+':'+m[2]:'--:--';

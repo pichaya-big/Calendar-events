@@ -13,7 +13,13 @@
 <form id="ef-form" autocomplete="off" novalidate>
 <h2>New event</h2>
 <label>Title<input name="title" maxlength="28"></label>
-<label>Time<input name="time" type="text" inputmode="numeric" maxlength="5" placeholder="18:30"></label>
+<div class="field"><span class="lbl">Time</span>
+<div class="tp">
+<div class="col"><button type="button" data-step="h:1" aria-label="Hour up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><output id="tp-h">12</output><button type="button" data-step="h:-1" aria-label="Hour down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<span class="colon">:</span>
+<div class="col"><button type="button" data-step="m:5" aria-label="Minute up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><output id="tp-m">00</output><button type="button" data-step="m:-5" aria-label="Minute down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<input type="hidden" name="time" value="12:00">
+</div></div>
 <label>Place<input name="place" maxlength="18" placeholder="Home"></label>
 <div class="btns"><button type="button" id="ef-cancel">Cancel</button><button type="submit">Add</button></div>
 </form>
